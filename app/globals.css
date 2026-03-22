@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Font variables ─────────────────────────────────────────────────────────── */
+:root {
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Brand tokens matching logo */
+  --color-navy:       #1e3190;
+  --color-green:      #16a34a;
+  --color-green-bright: #22c55e;
+  --color-sky:        #0ea5e9;
+}
+
+/* ── Base resets ────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: #f8f9fa;
+  color: #161a1f;
+  min-height: 100vh;
+}
+
+/* ── Focus ──────────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-green);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Logo wordmark — used in Header/Footer ──────────────────────────────────── */
+.logo-calc  { color: var(--color-navy); }
+.logo-karma { color: var(--color-green-bright); }
+
+/* ── Shared input/label styles ──────────────────────────────────────────────── */
+.calc-input {
+  @apply w-full px-3.5 py-2.5 bg-white border border-ink-200 rounded-xl text-sm
+         text-ink-900 placeholder-ink-400 transition-all;
+  outline: none;
+}
+.calc-input:hover  { @apply border-ink-300; }
+.calc-input:focus  { border-color: var(--color-green); box-shadow: 0 0 0 3px rgba(22,163,74,0.12); }
+
+.calc-label {
+  @apply block text-[11px] font-bold text-ink-600 mb-1.5 uppercase tracking-wider;
+}
+
+/* ── Button variants ────────────────────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center justify-center px-7 py-2.5 rounded-xl text-sm font-bold
+         text-white transition-all shadow-sm;
+  background: linear-gradient(135deg, #1e3190 0%, #16a34a 100%);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #172776 0%, #15803d 100%);
+  box-shadow: 0 4px 14px rgba(30,49,144,0.25);
+  transform: translateY(-1px);
+}
+.btn-primary:active { transform: translateY(0); }
+
+/* ── Result panel animation ─────────────────────────────────────────────────── */
+@keyframes result-pop {
+  0%   { transform: scale(0.97); opacity: 0; }
+  65%  { transform: scale(1.01); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+.result-appear { animation: result-pop 0.22s ease-out forwards; }
+
+/* ── Page enter ─────────────────────────────────────────────────────────────── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.page-enter { animation: fade-up 0.2s ease-out; }
+
+/* ── Sparkle icon (logo accent) ─────────────────────────────────────────────── */
+@keyframes sparkle-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(0.9); }
+}
+.sparkle { animation: sparkle-pulse 2.5s ease-in-out infinite; }
+
+/* ── Scrollbar ──────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d0d4da; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9aa0a8; }
+
+/* ── Prose (methodology/about pages) ───────────────────────────────────────── */
+.prose h2 { @apply text-base font-bold text-ink-900 mt-6 mb-2; }
+.prose h3 { @apply text-sm font-semibold text-ink-800 mt-4 mb-1.5; }
+.prose p  { @apply text-sm text-ink-600 leading-relaxed mb-3; }
+.prose ul { @apply list-disc list-inside space-y-1 text-sm text-ink-600; }
