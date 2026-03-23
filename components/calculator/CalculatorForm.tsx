@@ -9,6 +9,7 @@ type Props = {
   calc: Calculator
   initialInputs?: Record<string, number | string>
   onResult?: (result: ComputeResult | null) => void
+  compact?: boolean
 }
 
 // ─── Format a result value for display ───────────────────────────────────────
@@ -413,3 +414,4 @@ function ActionButton({
     </button>
   )
 }
+

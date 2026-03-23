@@ -6,6 +6,7 @@ import { featuredCalculators, calculators } from '@/data/calculators'
 import { buildHomepageMetadata } from '@/lib/seo/metadata'
 import { RecentCalculatorStrip } from '@/components/calculator/RecentCalculatorStrip'
 import { CalcKarmaIcon } from '@/components/layout/Logo'
+import HomepageCalculator from '@/components/calculator/HomepageCalculator'
 
 export const metadata: Metadata = buildHomepageMetadata()
 
@@ -55,10 +56,10 @@ export default function HomePage() {
             Clear results. Plain-English insights. No clutter.
           </p>
 
-          <div className="flex justify-center">
-            <SearchBar />
-          </div>
-        </div>
+ <div className="flex flex-col items-center gap-6">
+  <SearchBar />
+  <HomepageCalculator />
+</div>
       </section>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
