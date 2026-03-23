@@ -1114,8 +1114,13 @@ export const calculators: Calculator[] = [
   },
 ]
 
-export const calculatorBySlug = (slug: string): Calculator | undefined =>
-  calculators.find((c) => c.slug === slug)
+export const calculatorBySlug = (slug: string): Calculator | undefined => {
+  const cleanSlug = slug?.trim().toLowerCase()
+
+  return calculators.find(
+    c => c.slug.toLowerCase() === cleanSlug
+  )
+}
 
 export const calculatorsByCategory = (category: string): Calculator[] =>
   calculators.filter((c) => c.category === category)
